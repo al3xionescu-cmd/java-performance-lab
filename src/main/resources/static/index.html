@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Pipeline Performance Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P<span>.</span></span><span>Pipeline <strong>Lab</strong></span></div>
+    <span class="topbar-note"><span class="status-dot"></span> PERFORMANCE PLAYGROUND</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">BACKEND ENGINEERING / EXPERIMENT 01</p>
+        <h1>Find the <em>bottleneck.</em><br>Understand the pipeline.</h1>
+        <p class="intro">Run a configurable data-processing workload, inspect each stage, and turn measurements into better engineering decisions.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-label">PIPELINE FLOW <span>LIVE EXPERIMENTS</span></div>
+        <div class="flow"><span>01<br><b>PARSE</b></span><i></i><span>02<br><b>TRANSFORM</b></span><i></i><span>03<br><b>AGGREGATE</b></span></div>
+        <div class="art-footer"><span>INPUT</span><span>MEASURE · ANALYZE · ITERATE</span><span>OUTPUT</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><p class="eyebrow">THE WORKBENCH</p><h2>Make performance visible.</h2></div><p>Configure an experiment and explore its results.</p></div>
+      <div class="layout">
+        <aside class="card config-card">
+          <div class="card-title"><div><span class="step">01</span><h3>Configure run</h3></div><span class="tag">EXPERIMENT</span></div>
+          <p class="muted">Generate deterministic records and process them through three measured stages.</p>
+          <form id="run-form">
+            <label for="records">Number of records <span>100 – 100,000</span></label>
+            <input id="records" name="records" type="number" min="100" max="100000" step="1" value="20000" required>
+            <label for="workload">Workload profile</label>
+            <select id="workload" name="workload"><option value="STANDARD">Standard pipeline</option><option value="CPU_INTENSIVE">CPU-intensive transform</option></select>
+            <p class="field-help" id="workload-help">A lightweight transform across every record.</p>
+            <label for="complexity">Transform complexity <span id="complexity-value">20 rounds</span></label>
+            <input id="complexity" name="complexity" type="range" min="1" max="100" value="20">
+            <p class="field-help">Only applies to the CPU-intensive profile.</p>
+            <button type="submit" id="run-button">Run experiment <span>↗</span></button>
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="config-note"><span>✳</span><p><strong>A note on measurement</strong><br>Timings are affected by JVM warm-up and your machine. Compare repeated runs under similar conditions.</p></div>
+        </aside>
+
+        <div class="results">
+          <div class="card results-card">
+            <div class="card-title"><div><span class="step">02</span><h3>Latest analysis</h3></div><span class="tag" id="result-tag">AWAITING RUN</span></div>
+            <div id="empty-state" class="empty-state"><div class="empty-icon">⌁</div><h3>Ready when you are.</h3><p>Your pipeline metrics and bottleneck analysis will appear here after your first experiment.</p></div>
+            <div id="result-content" hidden>
+              <div class="metric-grid">
+                <div><span>END-TO-END</span><strong id="elapsed">—</strong><small>milliseconds</small></div>
+                <div><span>THROUGHPUT</span><strong id="throughput">—</strong><small>records / second</small></div>
+                <div><span>RECORDS</span><strong id="record-count">—</strong><small>processed</small></div>
+              </div>
+              <div class="stage-heading"><h4>Stage breakdown</h4><span>SHARE OF MEASURED TIME</span></div>
+              <div id="stages"></div>
+              <div class="insight"><div class="insight-icon">↗</div><div><span>BOTTLENECK SIGNAL</span><h4 id="bottleneck"></h4><p id="insight-text"></p></div></div>
+              <p class="result-meta" id="result-meta"></p>
+            </div>
+          </div>
+          <div class="card history-card">
+            <div class="card-title"><div><span class="step">03</span><h3>Recent experiments</h3></div><span class="tag">LAST 20</span></div>
+            <p class="muted">Select a run to revisit its analysis.</p>
+            <div id="history-empty" class="history-empty">No experiments yet. Your runs will be saved here.</div>
+            <div class="table-wrap"><table id="history-table" hidden><thead><tr><th>RUN</th><th>PROFILE</th><th>RECORDS</th><th>TIME</th><th>BOTTLENECK</th></tr></thead><tbody id="history"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span><strong>Pipeline Lab</strong> / Built to measure what matters.</span><span>JAVA · SPRING BOOT · H2</span></footer>
+</body>
+</html>
